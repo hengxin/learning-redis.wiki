@@ -4,7 +4,7 @@ _注：本wiki中英文混用。_
 
 ## Table of Content
 
-### Resources
+### [Resources](https://github.com/hengxin/learning-redis/wiki/Resources)
 
 ### Installation
 
@@ -14,4 +14,4 @@ _注：本wiki中英文混用。_
 
 ### Clusters
 
-### Performance
+### [Performance](https://github.com/hengxin/learning-redis/wiki/Performance)

@@ -1,5 +1,3 @@
-# Resources
-
 ## Official
 - [Redis](https://redis.io)
 - [Redis@GitHub](https://github.com/antirez/redis)
@@ -20,6 +18,8 @@ Only a few papers on Redis:
 
 ## Reports
 - [(NoSQL@Berlin) Redis - Fast and Furious](http://nosqlberlin.de/slides/NoSQLBerlin-Redis.pdf)
+- [(2016) 使用Go和Redis构建有趣的应用](https://github.com/huangz1990/2017-guangzhou-gopher-meetup/blob/master/keynote-ppt-and-pdf/gopher-meetup-huangz.pdf)
 
-## Blogs
+## Articles
+- [Redis@wiki](https://en.wikipedia.org/wiki/Redis)
 - [Redis 如何分布式，来看京东金融的设计与实践](https://mp.weixin.qq.com/s?__biz=MzIwMzg1ODcwMw==&mid=2247486811&idx=1&sn=5f8dda70bb78f310342d38ae5921fbf8&chksm=96c9bb3ba1be322d22f9e56fdb71e3946c12073037e616b2ca7f840e3aac44e42182a9352ba2#rd)
