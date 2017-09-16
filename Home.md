@@ -6,15 +6,17 @@ _注：本wiki中英文混用。_
 
 ### [Resources](https://github.com/hengxin/learning-redis/wiki/Resources)
 
-### Installation
+### [Installation](https://github.com/hengxin/learning-redis/wiki/Installation)
 
-### Configuration
+### [Configuration](https://github.com/hengxin/learning-redis/wiki/Configuration)
+
+### [Redis Commands]()
 
 ### Data Structures
 
 ### Standalone Redis
 
-### Master-slave Replication
+### [Master-Slave Replication](https://github.com/hengxin/learning-redis/wiki/Master-slave-Replication)
 
 ### Multi-master Redis
 

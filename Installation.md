@@ -39,14 +39,15 @@ sudo mkdir /etc/redis	% to store `.conf`
 sudo mkdir /var/redis	% to store data
 
 % `init_script`
-sudo cp utils/redis_init_script /etc/init.d/redis_6379		% `utils` under the redis directory
+sudo cp utils/redis_init_script /etc/init.d/redis_6379  % `utils` under the redis directory
 sudo vi /etc/init.d/redis_6379		% modify `REDISPORT`
 
 % `.conf`
-sudo cp redis.conf /etc/redis/6379.conf		% `redis.conf` under the redis directory
+sudo cp redis.conf /etc/redis/6379.conf % `redis.conf` under the redis directory
 sudo mkdir /var/redis/6379	% working directory
 sudo vi /etc/redis/6379.conf	
-  % `daemonize = yes`, `pidfile = /var/run/redis_6379.pid`, `port = 6379`, `logfile = /var/log/redis_6379.log`, `dir = /var/redis/6379`
+  % `daemonize = yes`, `pidfile = /var/run/redis_6379.pid`, 
+  % `port = 6379`,     `logfile = /var/log/redis_6379.log`, `dir = /var/redis/6379`
 
 sudo update-rc.d redis_6379 defaults	% add the new Redis init script to all the default runlevels
 ```
@@ -55,4 +56,31 @@ Start redis:
 
 ```
 sudo /etc/init.d/redis_6379 start
+```
+
+## [Installing Multiple Redis Servers](https://discuss.pivotal.io/hc/en-us/articles/206087627)
+
+Following [the last section](https://github.com/hengxin/learning-redis/wiki/Installation#in-production-using-init_script-and-conf), we just need to make a copy of `init_script` and `.conf` for `redis_6379`:
+
+```
+% `init`
+sudo cp /etc/init.d/redis_6379 /etc/init.d/redis_6380
+sudo vi /etc/init.d/redis_6380	% modify `REDISPORT = 6380`
+
+% `.conf`
+sudo cp /etc/redis/6379.conf /etc/redis/6380.conf
+sudo mkdir /var/redis/6380	% working directory
+sudo vi /etc/redis/6380.conf
+  % `daemonize = yes`, `pidfile = /var/run/redis_6380.pid`, 
+  % `port = 6380`,     `logfile = /var/log/redis_6380.log`, `dir = /var/redis/6380`
+```
+
+Now, start and check info.:
+
+```
+sudo /etc/init.d/redis_6379 start
+sudo /etc/init.d/redis_6380 start
+
+> redis-cli -p 6379 info server | egrep "process_id|tcp_port|config_file"
+> redis-cli -p 6380 info server | egrep "process_id|tcp_port|config_file"
 ```
