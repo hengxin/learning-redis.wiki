@@ -1,4 +1,4 @@
-## [The Simpliest Way](https://redis.io/download)
+## [The Simplest Way](https://redis.io/download)
 Download, extract and compile Redis with:
 
 ```
@@ -46,8 +46,11 @@ sudo vi /etc/init.d/redis_6379		% modify `REDISPORT`
 sudo cp redis.conf /etc/redis/6379.conf % `redis.conf` under the redis directory
 sudo mkdir /var/redis/6379	% working directory
 sudo vi /etc/redis/6379.conf	
-  % `daemonize = yes`, `pidfile = /var/run/redis_6379.pid`, 
-  % `port = 6379`,     `logfile = /var/log/redis_6379.log`, `dir = /var/redis/6379`
+  % `daemonize = yes`
+  % `port = 6379`  
+  % `pidfile = /var/run/redis_6379.pid`
+  % `logfile = /var/log/redis_6379.log` 
+  % `dir = /var/redis/6379`
 
 sudo update-rc.d redis_6379 defaults	% add the new Redis init script to all the default runlevels
 ```
@@ -60,6 +63,8 @@ sudo /etc/init.d/redis_6379 start
 
 ## [Installing Multiple Redis Servers](https://discuss.pivotal.io/hc/en-us/articles/206087627)
 
+Suppose that we have installed `redis_6379`
+and that we want to install another Redis server named `redis_6380` on port `6380`.
 Following [the last section](https://github.com/hengxin/learning-redis/wiki/Installation#in-production-using-init_script-and-conf), we just need to make a copy of `init_script` and `.conf` for `redis_6379`:
 
 ```
@@ -69,18 +74,19 @@ sudo vi /etc/init.d/redis_6380	% modify `REDISPORT = 6380`
 
 % `.conf`
 sudo cp /etc/redis/6379.conf /etc/redis/6380.conf
-sudo mkdir /var/redis/6380	% working directory
+sudo mkdir /var/redis/6380	% working directory (DON'T FORGET!)
 sudo vi /etc/redis/6380.conf
-  % `daemonize = yes`, `pidfile = /var/run/redis_6380.pid`, 
-  % `port = 6380`,     `logfile = /var/log/redis_6380.log`, `dir = /var/redis/6380`
+  % `daemonize = yes`
+  % `port = 6379`  
+  % `pidfile = /var/run/redis_6379.pid`
+  % `logfile = /var/log/redis_6379.log` 
+  % `dir = /var/redis/6379`
 ```
 
-Now, start and check info.:
+Now, start `redis_6380` and check info.:
 
 ```
-sudo /etc/init.d/redis_6379 start
 sudo /etc/init.d/redis_6380 start
 
-> redis-cli -p 6379 info server | egrep "process_id|tcp_port|config_file"
-> redis-cli -p 6380 info server | egrep "process_id|tcp_port|config_file"
+redis-cli -p 6380 info server | egrep "process_id|tcp_port|config_file"
 ```

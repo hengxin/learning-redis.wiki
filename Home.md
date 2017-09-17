@@ -10,6 +10,8 @@ _注：本wiki中英文混用。_
 
 ### [Configuration](https://github.com/hengxin/learning-redis/wiki/Configuration)
 
+### [Authentication]()
+
 ### [Redis Commands]()
 
 ### Data Structures
