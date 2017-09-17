@@ -21,7 +21,7 @@ sudo /etc/init.d/redis_6380 start
 ```
 
 ### (Optional) Setting a Slave to Authenicate to a Master
-Please [see here]().
+Please [see here](https://github.com/hengxin/learning-redis/wiki/Authentication).
 
 ## [The Way via `redis-cli` without Restart](https://discuss.pivotal.io/hc/en-us/articles/205309278-How-to-setup-Redis-master-and-slave-replication)
 
