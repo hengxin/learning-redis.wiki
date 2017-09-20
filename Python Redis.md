@@ -12,6 +12,15 @@ sudo apt install python3-pip % if you don't have one
 sudo pip3 install redis
 ```
 
+OR, from [the source@andymccurdy/redis-py](https://github.com/andymccurdy/redis-py):
+```
+git clone https://github.com/andymccurdy/redis-py.git
+cd redis-py
+sudo python setup.py install
+```
+
+***Note:*** Using `python3` when needed.
+
 ## Simple Usages
 
 ```
