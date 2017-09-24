@@ -20,11 +20,11 @@ _注：本wiki中英文混用。_
 
 ### [Master-Slave Replication](https://github.com/hengxin/learning-redis/wiki/Master-slave-Replication)
 
-### Multi-Master Redis
+### [Redis Cluster]()
 
-### Redis Cluster
+### [Redis Sentinel]()
 
-### Programming Redis
+### [Programming Redis]()
 
 ### [Performance](https://github.com/hengxin/learning-redis/wiki/Performance)
 
