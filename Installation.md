@@ -40,7 +40,7 @@ sudo mkdir /var/redis	% to store data
 
 % `init_script`
 sudo cp utils/redis_init_script /etc/init.d/redis_6379  % `utils` under the redis directory
-sudo vi /etc/init.d/redis_6379		% modify `REDISPORT`
+sudo vi /etc/init.d/redis_6379		% modify `REDISPORT = 6379`
 
 % `.conf`
 sudo cp redis.conf /etc/redis/6379.conf % `redis.conf` under the redis directory
@@ -68,13 +68,15 @@ and that we want to install another Redis server named `redis_6380` on port `638
 Following [the last section](https://github.com/hengxin/learning-redis/wiki/Installation#in-production-using-init_script-and-conf), we just need to make a copy of `init_script` and `.conf` for `redis_6379`:
 
 ```
-% `init`
+% `init_script`
 sudo cp /etc/init.d/redis_6379 /etc/init.d/redis_6380
 sudo vi /etc/init.d/redis_6380	% modify `REDISPORT = 6380`
 
+% working directory (DON'T FORGET!)
+sudo mkdir /var/redis/6380	
+
 % `.conf`
 sudo cp /etc/redis/6379.conf /etc/redis/6380.conf
-sudo mkdir /var/redis/6380	% working directory (DON'T FORGET!)
 sudo vi /etc/redis/6380.conf
   % `daemonize = yes`
   % `port = 6379`  

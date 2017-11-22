@@ -19,10 +19,14 @@ Quoted from [Redis Sorted Sets](https://redis.io/topics/data-types-intro):
 ```
 Sorted sets are implemented via a dual-ported data structure 
 containing both a skip list and a hash table,
-so every time we add an element Redis performs an O(log(N)) operation. 
+so every time we add an element Redis performs an `O(log(N))` operation. 
 ```
 
-## List
+## [List](https://redis.io/commands#list)
+
+### Commands
+- [LPUSH]
+- [LRANGE]
 
 ## Hashset
 
